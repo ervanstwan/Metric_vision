@@ -5,15 +5,19 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
+import Metrics from "@/pages/Metrics";
+import Services from "@/pages/Services";
+import Logs from "@/pages/Logs";
+import Alerts from "@/pages/Alerts";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/metrics" component={Home} />
-      <Route path="/services" component={Home} />
-      <Route path="/logs" component={Home} />
-      <Route path="/alerts" component={Home} />
+      <Route path="/metrics" component={Metrics} />
+      <Route path="/services" component={Services} />
+      <Route path="/logs" component={Logs} />
+      <Route path="/alerts" component={Alerts} />
       <Route path="/settings" component={Home} />
       <Route component={NotFound} />
     </Switch>
