@@ -16,8 +16,10 @@ export function useMetrics() {
     return data;
   };
 
+  const initialData = generateData(30);
+
   return {
-    systemMetrics: generateData(30),
+    systemMetrics: initialData,
     services: [
       { name: "auth-service", status: "healthy", uptime: "99.99%", latency: "45ms", errorRate: "0.01%" },
       { name: "payment-gateway", status: "healthy", uptime: "99.95%", latency: "120ms", errorRate: "0.05%" },

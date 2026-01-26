@@ -30,6 +30,26 @@ function AnimatedNumber({ value, unit = "" }: { value: number, unit?: string }) 
 
 export default function Home() {
   const { systemMetrics, services, logs } = useMetrics();
+  const [data, setData] = useState(systemMetrics);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setData(prev => {
+        const last = prev[prev.length - 1];
+        const nextTime = new Date();
+        const nextPoint = {
+          time: nextTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          cpu: Math.floor(Math.random() * 40) + 20,
+          memory: Math.floor(Math.random() * 30) + 40,
+          requests: Math.floor(Math.random() * 1000) + 500,
+          errors: Math.floor(Math.random() * 5),
+          latency: Math.floor(Math.random() * 50) + 10,
+        };
+        return [...prev.slice(1), nextPoint];
+      });
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <DashboardShell>
@@ -42,11 +62,11 @@ export default function Home() {
           <div>
             <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider">CPU Usage</p>
             <h2 className="text-2xl font-bold font-mono mt-1 text-foreground">
-              <AnimatedNumber value={42} unit="%" />
+              <AnimatedNumber value={data[data.length - 1]?.cpu || 42} unit="%" />
             </h2>
           </div>
           <div className="mt-4 h-1 w-full bg-secondary rounded-full overflow-hidden">
-            <div className="h-full bg-primary w-[42%]" />
+            <div className="h-full bg-primary transition-all duration-500" style={{ width: `${data[data.length - 1]?.cpu || 42}%` }} />
           </div>
         </div>
         
@@ -57,11 +77,11 @@ export default function Home() {
           <div>
             <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider">Memory</p>
             <h2 className="text-2xl font-bold font-mono mt-1 text-foreground">
-              <AnimatedNumber value={64} unit="GB" />
+              <AnimatedNumber value={data[data.length - 1]?.memory || 64} unit="GB" />
             </h2>
           </div>
            <div className="mt-4 h-1 w-full bg-secondary rounded-full overflow-hidden">
-            <div className="h-full bg-emerald-500 w-[64%]" />
+            <div className="h-full bg-emerald-500 transition-all duration-500" style={{ width: `${data[data.length - 1]?.memory || 64}%` }} />
           </div>
         </div>
 
@@ -102,7 +122,7 @@ export default function Home() {
         <div className="lg:col-span-2 space-y-6 flex flex-col">
           <MetricsPanel title="System Traffic (RPS)" className="flex-1 min-h-[300px]" description="Incoming HTTP requests across all load balancers">
              <TimeSeriesChart 
-               data={systemMetrics} 
+               data={data} 
                dataKey="requests" 
                color="hsl(var(--primary))" 
                gradientColor="hsl(var(--primary))"
@@ -113,7 +133,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-[250px]">
             <MetricsPanel title="Latency (P99)" className="flex-1">
               <TimeSeriesChart 
-                data={systemMetrics} 
+                data={data} 
                 dataKey="latency" 
                 color="hsl(var(--chart-3))" 
                 unit="ms"
@@ -122,7 +142,7 @@ export default function Home() {
             </MetricsPanel>
             <MetricsPanel title="Error Rate" className="flex-1">
                <TimeSeriesChart 
-                data={systemMetrics} 
+                data={data} 
                 dataKey="errors" 
                 color="hsl(var(--destructive))" 
                 height={150}
