@@ -10,6 +10,7 @@ import Services from "@/pages/Services";
 import Logs from "@/pages/Logs";
 import Alerts from "@/pages/Alerts";
 import Settings from "@/pages/Settings";
+import { LanguageProvider } from "@/hooks/use-language";
 
 function Router() {
   return (
@@ -28,10 +29,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <LanguageProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

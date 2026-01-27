@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useLanguage } from "@/hooks/use-language";
 
 interface DashboardShellProps {
   children: ReactNode;
@@ -19,14 +20,15 @@ interface DashboardShellProps {
 
 export function DashboardShell({ children }: DashboardShellProps) {
   const [location] = useLocation();
+  const { t } = useLanguage();
 
   const navItems = [
-    { icon: LayoutDashboard, label: "Overview", href: "/" },
-    { icon: Activity, label: "Metrics", href: "/metrics" },
-    { icon: Server, label: "Services", href: "/services" },
-    { icon: Terminal, label: "Logs", href: "/logs" },
-    { icon: Bell, label: "Alerts", href: "/alerts" },
-    { icon: Settings, label: "Settings", href: "/settings" },
+    { icon: LayoutDashboard, label: t("overview"), href: "/" },
+    { icon: Activity, label: t("metrics"), href: "/metrics" },
+    { icon: Server, label: t("services"), href: "/services" },
+    { icon: Terminal, label: t("logs"), href: "/logs" },
+    { icon: Bell, label: t("alerts"), href: "/alerts" },
+    { icon: Settings, label: t("settings"), href: "/settings" },
   ];
 
   return (
@@ -109,10 +111,10 @@ export function DashboardShell({ children }: DashboardShellProps) {
           </div>
 
           <div className="hidden md:flex items-center text-sm text-muted-foreground">
-            <span className="px-2 hover:text-foreground cursor-pointer transition-colors">Dashboards</span>
+            <span className="px-2 hover:text-foreground cursor-pointer transition-colors">{t("dashboards")}</span>
             <span className="text-border">/</span>
             <span className="px-2 text-foreground font-medium flex items-center gap-2">
-              System Overview
+              {t("systemOverview")}
               <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_5px_#10b981]"></span>
             </span>
           </div>
@@ -122,7 +124,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <input 
                 type="text" 
-                placeholder="Search metrics..." 
+                placeholder={t("searchPlaceholder")}
                 className="h-9 w-64 rounded-md border border-input bg-background/50 pl-9 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all placeholder:text-muted-foreground/50"
               />
             </div>
