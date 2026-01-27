@@ -133,7 +133,6 @@
   }
   /* Force dark mode by default for that Ops feel, or handle via JS */
   :root {
-    color-scheme: dark;
   }
 }
 

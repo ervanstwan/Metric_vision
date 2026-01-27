@@ -30,7 +30,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row dark bg-grid-pattern">
+    <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row bg-grid-pattern">
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex w-16 lg:w-64 flex-col border-r border-border bg-sidebar/95 backdrop-blur supports-[backdrop-filter]:bg-sidebar/60 h-screen sticky top-0 z-20">
         <div className="h-14 flex items-center justify-center lg:justify-start lg:px-6 border-b border-border">
