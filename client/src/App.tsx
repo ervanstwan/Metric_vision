@@ -9,6 +9,7 @@ import Metrics from "@/pages/Metrics";
 import Services from "@/pages/Services";
 import Logs from "@/pages/Logs";
 import Alerts from "@/pages/Alerts";
+import Settings from "@/pages/Settings";
 
 function Router() {
   return (
@@ -18,7 +19,7 @@ function Router() {
       <Route path="/services" component={Services} />
       <Route path="/logs" component={Logs} />
       <Route path="/alerts" component={Alerts} />
-      <Route path="/settings" component={Home} />
+      <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
   );
